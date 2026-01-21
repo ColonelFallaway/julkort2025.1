@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="SV">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julkort</title>
+</head>
+<body>
+<canvas id="canvas" width="1009" height="1000"></canvas>
+    <script>
+      function draw() {
+        const canvas = document.getElementById("canvas");
+        if (canvas.getContext) {
+          const ctx = canvas.getContext("2d");
+
+          ctx.fillStyle = "rgb(0, 100, 0)"
+          ctx.beginPath();
+          ctx.moveTo(400+400, 80);
+          ctx.lineTo(280+400+10, 280);
+          ctx.lineTo(520+400-10, 280);
+          ctx.fill();
+
+          ctx.fillStyle = "rgb(0, 100, 0)"
+          ctx.beginPath();
+          ctx.moveTo(400+400, 180);
+          ctx.lineTo(280+400-30, 360);
+          ctx.lineTo(520+400+30, 360);
+          ctx.fill();
+
+          ctx.fillStyle = "rgb(0, 100, 0)"
+          ctx.beginPath();
+          ctx.moveTo(400+400, 260);
+          ctx.lineTo(280+400-60, 430);
+          ctx.lineTo(520+400+60, 430);
+          ctx.fill();
+
+          ctx.fillStyle = "rgb(0, 100, 0)"
+          ctx.beginPath();
+          ctx.moveTo(400+400, 310);
+          ctx.lineTo(280+400-90, 510);
+          ctx.lineTo(520+400+90, 510);
+          ctx.fill();
+ctx.fillStyle = "rgb(600 500 0)";
+strokeStar(400+400, 70, 40, 6, 0.5);
+          function strokeStar(x, y, r, n, inset) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.translate(x, y);
+    ctx.moveTo(0,0-r);
+    for (var i = 0; i < n; i++) {
+        ctx.rotate(Math.PI / n);
+        ctx.lineTo(0, 0 - (r*inset));
+        ctx.rotate(Math.PI / n);
+        ctx.lineTo(0, 0 - r);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+}
+
+
+
+           ctx.fillStyle = "rgb(150, 75, 0)";
+          ctx.fillRect(775, 510, 50, 50);
+
+           ctx.fillStyle = "rgb(150, 75, 0)"
+          ctx.beginPath();
+          ctx.moveTo(400+400, 520);
+          ctx.lineTo(280+400+60, 560);
+          ctx.lineTo(520+400-60, 560);
+          ctx.fill();
+        }
+      }
+      draw();
+    </script>
+    
+</body>
+</html>
